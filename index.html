@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Диас — компьютерлік көмек | Диагностика, баптау, орнату</title>
+  <meta name="description" content="Компьютер мен ноутбукке көмек: диагностика, Windows баптау, драйверлер мен бағдарламаларды орнату, Wi-Fi және периферияны қосу.">
+  <meta name="author" content="Диас">
+  <meta name="theme-color" content="#060913">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Twitter. После публикации укажите полный адрес сайта в js/config.js -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="kk_KZ">
+  <meta property="og:site_name" content="Диас — IT-көмекші">
+  <meta property="og:title" content="Диас — компьютерлік көмек | Диагностика, баптау, орнату">
+  <meta property="og:description" content="Компьютер мен ноутбукке көмек: диагностика, Windows баптау, драйверлер мен бағдарламаларды орнату, Wi-Fi және периферияны қосу.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Диас — компьютерлік көмек | Диагностика, баптау, орнату">
+  <meta name="twitter:description" content="Компьютер мен ноутбукке көмек: диагностика, Windows баптау, драйверлер мен бағдарламаларды орнату, Wi-Fi және периферияны қосу.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Мазмұнға өту</a>
+
+  <!-- Локальный набор SVG-иконок -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.4c0 4.5-3 7.9-7.5 9.6-4.5-1.7-7.5-5.1-7.5-9.6V6L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.2 8.2 0 0 1-8.7 8.2 8.7 8.7 0 0 1-3.9-.9L3.5 20l1.1-4.2a8.1 8.1 0 0 1-1.1-4.2 8.2 8.2 0 0 1 8.3-8.2 8.2 8.2 0 0 1 8.7 8.2z"/><path d="M8.5 11.8h.01M12 11.8h.01M15.5 11.8h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2L21 12.3 12.3 21 3.5 12.2z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+      <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></symbol>
+      <symbol id="i-monitor-pulse" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M6.3 11h2.4l1.5-3 2.5 6 1.7-3h3.1M8.5 20.5h7M12 17v3.5"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+      <symbol id="i-app-install" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 7.5v8.5M8 12.5l4 4 4-4"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.7 12.4a10.3 10.3 0 0 1 12.6 0M8.9 15.8a5.5 5.5 0 0 1 6.2 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6.5 9V3.5h11V9"/><rect x="3" y="9" width="18" height="8.5" rx="2.2"/><path d="M6.5 14.5h11v6h-11z"/><circle cx="17" cy="12.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-chat-help" viewBox="0 0 24 24"><path d="M20.5 11.6a8.2 8.2 0 0 1-8.7 8.2 8.7 8.7 0 0 1-3.9-.9L3.5 20l1.1-4.2a8.1 8.1 0 0 1-1.1-4.2 8.2 8.2 0 0 1 8.3-8.2 8.2 8.2 0 0 1 8.7 8.2z"/><path d="M9.8 9.4a2.3 2.3 0 1 1 4 1.4c-.8.7-1.8 1.1-1.8 2.4"/><circle cx="12" cy="16.2" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2.5"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M8.8 13l2.2 2.2 4.3-4.4"/></symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 8l-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+      <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5zM12 6.5v13"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 11.6a8.2 8.2 0 0 1-8.7 8.2 8.7 8.7 0 0 1-3.9-.9L3.5 20l1.1-4.2a8.1 8.1 0 0 1-1.1-4.2 8.2 8.2 0 0 1 8.3-8.2 8.2 8.2 0 0 1 8.7 8.2z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15H16"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+      <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="Диас — басты бетке өту" data-i18n-aria-label="brand.homeLabel">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M5 7l5 5-5 5M12.5 17H19"/></svg>
+        </span>
+        <span class="logo-copy">
+          <strong data-i18n="brand.name">Диас</strong>
+          <span data-i18n="brand.tagline">IT-көмекші</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Негізгі мәзір" data-i18n-aria-label="nav.primaryLabel">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#home" data-nav="home" aria-current="location" data-i18n="nav.home">Басты бет</a></li>
+          <li><a class="nav-link" href="#services" data-nav="services" data-i18n="nav.services">Қызметтер</a></li>
+          <li><a class="nav-link" href="#about" data-nav="about" data-i18n="nav.about">Мен туралы</a></li>
+          <li><a class="nav-link" href="#contacts" data-nav="contacts" data-i18n="nav.contacts">Байланыс</a></li>
+        </ul>
+        <a class="btn btn--primary nav-contact" href="#contacts">
+          <span data-i18n="hero.ctaContact">Менімен байланысу</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Тіл" data-i18n-aria-label="footer.langTitle">
+          <button type="button" class="lang-btn" data-lang="kz" lang="kk" aria-label="Қазақша" aria-pressed="true">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only" data-i18n="nav.menu">Мәзір</span>
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Жеке IT-көмек</span>
+          </p>
+          <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay:80ms">
+            <span data-i18n="hero.titleTop">Компьютер дұрыс жұмыс істемей тұр ма?</span>
+            <span class="text-gradient" data-i18n="hero.titleAccent">Мәселені шешуге көмектесемін!</span>
+          </h1>
+          <p class="hero-subtitle reveal" style="--reveal-delay:160ms" data-i18n="hero.subtitle">
+            Компьютерлер мен ноутбуктерге диагностика, баптау және қызмет көрсету. Күнделікті техникалық міндеттерге көмек.
+          </p>
+          <div class="hero-actions reveal" style="--reveal-delay:240ms">
+            <a class="btn btn--primary btn--lg" href="#contacts">
+              <span data-i18n="hero.ctaContact">Менімен байланысу</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#services">
+              <span data-i18n="hero.ctaServices">Қызметтерді көру</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+          <ul class="hero-points reveal" style="--reveal-delay:320ms">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.points.plain">Диагностика және баптау</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.points.cost">Құнын алдын ала келісу</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.points.everyday">Күнделікті міндеттерге көмек</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" style="--reveal-delay:180ms" aria-hidden="true">
+          <div class="hero-stage">
+            <span class="hero-glow"></span>
+            <span class="hero-orbit"></span>
+
+            <div class="hero-window">
+              <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">
+                  <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+                  <span data-i18n="hero.visual.windowTitle">жүйе тексерісі</span>
+                </span>
+                <span class="window-status"><i class="status-dot"></i><span data-i18n="hero.visual.online">желіде</span></span>
+              </div>
+              <div class="window-body">
+                <div class="terminal-line">
+                  <span class="terminal-prompt">help@pc:~$</span>
+                  <span class="terminal-cmd">check --all</span>
+                  <span class="terminal-caret"></span>
+                </div>
+                <div class="check-grid">
+                  <div class="check-item">
+                    <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                    <span class="check-name" data-i18n="hero.visual.checkSystem">Жүйе</span>
+                    <span class="check-status" data-i18n="hero.visual.statusOk">Дайын</span>
+                  </div>
+                  <div class="check-item">
+                    <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                    <span class="check-name" data-i18n="hero.visual.checkDrivers">Драйверлер</span>
+                    <span class="check-status" data-i18n="hero.visual.statusOk">Дайын</span>
+                  </div>
+                  <div class="check-item">
+                    <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                    <span class="check-name" data-i18n="hero.visual.checkNetwork">Желі</span>
+                    <span class="check-status" data-i18n="hero.visual.statusOk">Дайын</span>
+                  </div>
+                  <div class="check-item">
+                    <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                    <span class="check-name" data-i18n="hero.visual.checkApps">Қосымшалар</span>
+                    <span class="check-status" data-i18n="hero.visual.statusOk">Дайын</span>
+                  </div>
+                </div>
+                <div class="progress-panel">
+                  <div class="progress-head">
+                    <span data-i18n="hero.visual.progressLabel">Бәрі дайын</span>
+                    <span class="progress-count">4 / 4</span>
+                  </div>
+                  <div class="progress-track"><span class="progress-bar"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card float-card--tuned">
+              <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg></span>
+              <strong data-i18n="hero.visual.floatTuned">Жүйе бапталды</strong>
+            </div>
+            <div class="float-card float-card--plain">
+              <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg></span>
+              <strong data-i18n="hero.visual.floatPlain">Тек қажеттісі</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section section--services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow"><span data-i18n="services.eyebrow">Қызметтер</span></p>
+          <h2 id="services-title" data-i18n="services.title">Менің қызметтерім</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Диагностикадан бағдарлама орнатуға және құрылғыларды қосуға дейін — күнделікті компьютерлік міндеттерге көмектесемін.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card tone-blue reveal">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor-pulse"></use></svg></span>
+              <span class="service-index" aria-hidden="true">01</span>
+            </div>
+            <h3 data-i18n="services.items.diagnostics.title">Компьютер мен ноутбуктерді диагностикалау</h3>
+            <p data-i18n="services.items.diagnostics.desc">Қатып қалудың, баяу жұмыстың, қателердің және басқа да ақаулардың себептерін анықтау.</p>
+          </article>
+
+          <article class="service-card tone-cyan reveal" style="--reveal-delay:80ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
+              <span class="service-index" aria-hidden="true">02</span>
+            </div>
+            <h3 data-i18n="services.items.drivers.title">Драйверлерді орнату және жаңарту</h3>
+            <p data-i18n="services.items.drivers.desc">Видеокарта, дыбыс, желі және басқа да құрылғылардың драйверлерін баптау.</p>
+          </article>
+
+          <article class="service-card tone-violet reveal" style="--reveal-delay:160ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-app-install"></use></svg></span>
+              <span class="service-index" aria-hidden="true">03</span>
+            </div>
+            <h3 data-i18n="services.items.software.title">Бағдарламаларды орнату</h3>
+            <p data-i18n="services.items.software.desc">Қажетті қосымшаларды орнатуға және алғашқы баптауға көмек.</p>
+          </article>
+
+          <article class="service-card tone-blue reveal">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg></span>
+              <span class="service-index" aria-hidden="true">04</span>
+            </div>
+            <h3 data-i18n="services.items.windows.title">Windows жүйесін баптау</h3>
+            <p data-i18n="services.items.windows.desc">Жүйені, жаңартуларды, параметрлерді және жұмыс кеңістігін баптау.</p>
+          </article>
+
+          <article class="service-card tone-cyan reveal" style="--reveal-delay:80ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+              <span class="service-index" aria-hidden="true">05</span>
+            </div>
+            <h3 data-i18n="services.items.speed.title">Компьютер жұмысын жылдамдату</h3>
+            <p data-i18n="services.items.speed.desc">Автожүктеуді тексеру, қажетсіз файлдарды тазалау және параметрлерді оңтайландыру.</p>
+          </article>
+
+          <article class="service-card tone-violet reveal" style="--reveal-delay:160ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+              <span class="service-index" aria-hidden="true">06</span>
+            </div>
+            <h3 data-i18n="services.items.security.title">Вирустар мен қажетсіз бағдарламаларды жою</h3>
+            <p data-i18n="services.items.security.desc">Жүйені тексеру және күдікті бағдарламалық жасақтаманы жоюға көмек.</p>
+          </article>
+
+          <article class="service-card tone-blue reveal">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"></use></svg></span>
+              <span class="service-index" aria-hidden="true">07</span>
+            </div>
+            <h3 data-i18n="services.items.wifi.title">Интернет пен Wi-Fi баптау</h3>
+            <p data-i18n="services.items.wifi.desc">Желіге қосылуға көмек және жиі кездесетін ақауларды жою.</p>
+          </article>
+
+          <article class="service-card tone-cyan reveal" style="--reveal-delay:80ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
+              <span class="service-index" aria-hidden="true">08</span>
+            </div>
+            <h3 data-i18n="services.items.peripherals.title">Перифериялық құрылғыларды қосу</h3>
+            <p data-i18n="services.items.peripherals.desc">Принтерлерді, сканерлерді, веб-камераларды, құлаққаптарды және басқа да құрылғыларды баптау.</p>
+          </article>
+
+          <article class="service-card tone-violet reveal" style="--reveal-delay:160ms">
+            <div class="service-card-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat-help"></use></svg></span>
+              <span class="service-index" aria-hidden="true">09</span>
+            </div>
+            <h3 data-i18n="services.items.help.title">Компьютер бойынша көмек</h3>
+            <p data-i18n="services.items.help.desc">Күнделікті мәселелерді шешу және компьютерді пайдалану бойынша кеңес.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему стоит обратиться ко мне -->
+    <section class="section section--why" id="why" aria-labelledby="why-title">
+      <div class="container why-grid">
+        <div class="why-intro">
+          <p class="eyebrow reveal"><span data-i18n="why.eyebrow">Неге мен?</span></p>
+          <h2 class="reveal" id="why-title" style="--reveal-delay:70ms" data-i18n="why.title">Неге маған жүгінген жөн?</h2>
+          <p class="section-subtitle reveal" style="--reveal-delay:140ms" data-i18n="why.subtitle">
+            Компьютерлік көмек адал әрі ашық болуы керек деп санаймын. Сондықтан жұмысты мына қағидаларға сүйеніп жүргіземін:
+          </p>
+
+          <div class="approach-card reveal" style="--reveal-delay:210ms">
+            <p class="approach-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+              <span data-i18n="why.card.label">Менің тәсілім</span>
+            </p>
+            <p class="approach-words">
+              <span data-i18n="why.card.line1">Ашық.</span>
+              <span data-i18n="why.card.line2">Адал.</span>
+              <span class="text-gradient" data-i18n="why.card.line3">Нақты.</span>
+            </p>
+            <p class="approach-note" data-i18n="why.card.note">Артық қызметсіз және алдын ала келісілген құнмен.</p>
+            <div class="approach-icons" aria-hidden="true">
+              <span><svg class="icon"><use href="#i-chat"></use></svg></span>
+              <span><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+              <span><svg class="icon"><use href="#i-tag"></use></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="why-list">
+          <li class="why-item tone-blue reveal" style="--reveal-delay:80ms">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg></span>
+            <div>
+              <h3 data-i18n="why.items.plain.title">Не істелгенін нақты айтып беремін.</h3>
+              <p data-i18n="why.items.plain.desc">Жұмыстан кейін қандай әрекет жасалғанын және қандай нәтиже алынғанын қысқаша баяндаймын.</p>
+            </div>
+          </li>
+          <li class="why-item tone-cyan reveal" style="--reveal-delay:130ms">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+            <div>
+              <h3 data-i18n="why.items.attentive.title">Мәселені мұқият зерттеймін.</h3>
+              <p data-i18n="why.items.attentive.desc">Алдымен тыңдап, егжей-тегжейін нақтылаймын, содан кейін шешім ұсынамын.</p>
+            </div>
+          </li>
+          <li class="why-item tone-violet reveal" style="--reveal-delay:180ms">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+            <div>
+              <h3 data-i18n="why.items.honest.title">Қажетсіз қызметтерді таңбаймын.</h3>
+              <p data-i18n="why.items.honest.desc">Тек міндетіңізді шешуге шынымен қажет нәрсені ғана жасаймын.</p>
+            </div>
+          </li>
+          <li class="why-item tone-blue reveal" style="--reveal-delay:230ms">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
+            <div>
+              <h3 data-i18n="why.items.price.title">Құнын жұмысқа кіріспес бұрын келісемін.</h3>
+              <p data-i18n="why.items.price.desc">Не істелетінін және қанша тұратынын алдын ала білесіз, содан кейін ғана бастаймыз.</p>
+            </div>
+          </li>
+          <li class="why-item tone-violet reveal" style="--reveal-delay:280ms">
+            <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-lifebuoy"></use></svg></span>
+            <div>
+              <h3 data-i18n="why.items.everyday.title">Күнделікті компьютерлік міндеттерге көмектесуге дайынмын.</h3>
+              <p data-i18n="why.items.everyday.desc">Баптау, орнату немесе қосу — жазыңыз.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Как проходит работа -->
+    <section class="section section--process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow"><span data-i18n="process.eyebrow">Жұмыс барысы</span></p>
+          <h2 id="process-title" data-i18n="process.title">Жұмыс қалай өтеді?</h2>
+          <p class="section-subtitle" data-i18n="process.subtitle">
+            Үш қадам — мәселені айтудан бастап дайын нәтижеге дейін.
+          </p>
+        </header>
+
+        <ol class="process-steps">
+          <li class="process-step tone-blue reveal">
+            <div class="process-step-head">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+              <span class="step-number" aria-hidden="true">
+                <span class="step-number-value">01</span>
+                <span class="step-number-label" data-i18n="process.stepLabel">қадам</span>
+              </span>
+            </div>
+            <h3 data-i18n="process.steps.one.title">Мәселені сипаттап, менімен байланысасыз.</h3>
+            <p data-i18n="process.steps.one.desc">Ыңғайлы тәсілді таңдаңыз: WhatsApp, Telegram немесе email.</p>
+          </li>
+          <li class="process-step tone-cyan reveal" style="--reveal-delay:110ms">
+            <div class="process-step-head">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"></use></svg></span>
+              <span class="step-number" aria-hidden="true">
+                <span class="step-number-value">02</span>
+                <span class="step-number-label" data-i18n="process.stepLabel">қадам</span>
+              </span>
+            </div>
+            <h3 data-i18n="process.steps.two.title">Мен мәселенің егжей-тегжейін нақтылап, шешім ұсынамын.</h3>
+            <p data-i18n="process.steps.two.desc">Қандай көмек қажет екенін және оның құнын алдын ала талқылаймыз.</p>
+          </li>
+          <li class="process-step tone-violet reveal" style="--reveal-delay:220ms">
+            <div class="process-step-head">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg></span>
+              <span class="step-number" aria-hidden="true">
+                <span class="step-number-value">03</span>
+                <span class="step-number-label" data-i18n="process.stepLabel">қадам</span>
+              </span>
+            </div>
+            <h3 data-i18n="process.steps.three.title">Келісілген жұмысты орындап, нәтижесі туралы хабарлаймын.</h3>
+            <p data-i18n="process.steps.three.desc">Жұмыстан кейін ненің өзгергенін және алда не істеу керектігін айтып беремін.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="section section--about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="profile-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5 7l5 5-5 5M12.5 17H19"/></svg>
+              </div>
+              <div class="profile-meta">
+                <p class="profile-status"><i aria-hidden="true"></i><span data-i18n="about.card.status">Үнемі дамып келемін</span></p>
+                <h3 data-i18n="brand.name">Диас</h3>
+                <p data-i18n="about.card.role">Бастаушы IT-маман</p>
+              </div>
+            </div>
+            <ul class="profile-tags">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg><span data-i18n="about.card.tags.hardware">Компьютерлік техника</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg><span data-i18n="about.card.tags.software">Бағдарламалық жасақтама</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-lifebuoy"></use></svg><span data-i18n="about.card.tags.help">Күнделікті көмек</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg><span data-i18n="about.card.tags.solutions">Түсінікті шешімдер</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow reveal"><span data-i18n="about.eyebrow">Танысу</span></p>
+          <h2 class="reveal" id="about-title" style="--reveal-delay:70ms" data-i18n="about.title">Өзім туралы аздап</h2>
+          <p class="about-text reveal" style="--reveal-delay:140ms" data-i18n="about.text">
+            Мен — IT саласында жаңадан бастаған маманмын, компьютерлік техника мен бағдарламалық жасақтаманы баптауға қызығамын. Компьютер мен ноутбуктердегі күнделікті мәселелерді шешуге көмектесемін, дағдыларымды үнемі дамытып, түсінікті әрі тиімді шешімдер табуға тырысамын.
+          </p>
+          <a class="text-link reveal" style="--reveal-delay:210ms" href="#contacts">
+            <span data-i18n="about.cta">Менімен байланысу</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section--contact" id="contacts" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <span class="contact-glow contact-glow--cyan" aria-hidden="true"></span>
+          <span class="contact-glow contact-glow--violet" aria-hidden="true"></span>
+
+          <div class="contact-head">
+            <p class="eyebrow eyebrow--center"><span data-i18n="contact.eyebrow">Байланыс</span></p>
+            <h2 id="contact-title" data-i18n="contact.title">Сұрақтарыңыз қалды ма немесе көмек керек пе?</h2>
+            <p class="contact-text" data-i18n="contact.text">Маған жазыңыз, мәселеңізді айтыңыз — қандай көмек бере алатынымды бірге талқылайық.</p>
+            <p class="contact-kicker" data-i18n="contact.kicker">Ыңғайлы байланыс тәсілін таңдаңыз.</p>
+          </div>
+
+          <div class="contact-grid">
+            <a class="contact-card contact-card--whatsapp" data-contact-link="whatsapp" href="https://wa.me/77000000000" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
+              <span class="contact-info">
+                <span class="contact-name" data-i18n="contact.cards.whatsapp.name">WhatsApp</span>
+                <span class="contact-value" data-contact-label="whatsapp">+7 700 000 00 00</span>
+                <span class="contact-desc" data-i18n="contact.cards.whatsapp.desc">Мессенджерде жазу</span>
+              </span>
+              <span class="contact-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              <span class="sr-only" data-i18n="a11y.newTab">Жаңа қойындыда ашылады</span>
+            </a>
+
+            <a class="contact-card contact-card--telegram" data-contact-link="telegram" href="https://t.me/dias_help" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-telegram"></use></svg></span>
+              <span class="contact-info">
+                <span class="contact-name" data-i18n="contact.cards.telegram.name">Telegram</span>
+                <span class="contact-value" data-contact-label="telegram">@dias_help</span>
+                <span class="contact-desc" data-i18n="contact.cards.telegram.desc">Telegram арқылы жазу</span>
+              </span>
+              <span class="contact-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              <span class="sr-only" data-i18n="a11y.newTab">Жаңа қойындыда ашылады</span>
+            </a>
+
+            <a class="contact-card contact-card--email" data-contact-link="email" href="mailto:hello@example.com">
+              <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+              <span class="contact-info">
+                <span class="contact-name" data-i18n="contact.cards.email.name">Email</span>
+                <span class="contact-value" data-contact-label="email">hello@example.com</span>
+                <span class="contact-desc" data-i18n="contact.cards.email.desc">Электрондық пошта</span>
+              </span>
+              <span class="contact-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="logo" href="#home" aria-label="Диас — басты бетке өту" data-i18n-aria-label="brand.homeLabel">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 7l5 5-5 5M12.5 17H19"/></svg>
+            </span>
+            <span class="logo-copy">
+              <strong data-i18n="brand.name">Диас</strong>
+              <span data-i18n="brand.tagline">IT-көмекші</span>
+            </span>
+          </a>
+          <p data-i18n="footer.desc">Жеке компьютерлік көмек: диагностика, баптау және бағдарламаларды орнату.</p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-nav-title">
+          <h2 class="footer-title" id="footer-nav-title" data-i18n="footer.navTitle">Бөлімдер</h2>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="nav.home">Басты бет</a></li>
+            <li><a href="#services" data-i18n="nav.services">Қызметтер</a></li>
+            <li><a href="#about" data-i18n="nav.about">Мен туралы</a></li>
+            <li><a href="#contacts" data-i18n="nav.contacts">Байланыс</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-title" data-i18n="footer.contactsTitle">Байланыс</h2>
+          <ul class="footer-links footer-links--contacts">
+            <li>
+              <a data-contact-link="whatsapp" href="https://wa.me/77000000000" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon--brand" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+                <span>WhatsApp</span>
+                <span class="sr-only" data-i18n="a11y.newTab">Жаңа қойындыда ашылады</span>
+              </a>
+            </li>
+            <li>
+              <a data-contact-link="telegram" href="https://t.me/dias_help" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon--brand" aria-hidden="true"><use href="#i-telegram"></use></svg>
+                <span>Telegram</span>
+                <span class="sr-only" data-i18n="a11y.newTab">Жаңа қойындыда ашылады</span>
+              </a>
+            </li>
+            <li>
+              <a data-contact-link="email" href="mailto:hello@example.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                <span>Email</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-title" data-i18n="footer.langTitle">Тіл</h2>
+          <div class="lang-switch lang-switch--footer" role="group" aria-label="Тіл" data-i18n-aria-label="footer.langTitle">
+            <button type="button" class="lang-btn" data-lang="kz" lang="kk" aria-label="Қазақша" aria-pressed="true">KZ</button>
+            <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+            <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © <span data-year>2026</span> <span data-i18n="brand.name">Диас</span>. <span data-i18n="footer.rights">Барлық құқықтар қорғалған.</span>
+        </p>
+        <div class="footer-actions">
+          <a class="footer-settings" href="settings.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+            <span data-i18n="footer.settings">Баптаулар</span>
+          </a>
+          <a class="back-to-top" href="#home">
+            <span data-i18n="footer.backToTop">Жоғарыға</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

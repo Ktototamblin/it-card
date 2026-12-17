@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки сайта — Диас</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060913">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/settings.css">
+
+  <script src="js/config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#settings-content">Перейти к настройкам</a>
+
+  <!-- Локальные иконки страницы настроек -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="s-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+      <symbol id="s-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></symbol>
+      <symbol id="s-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></symbol>
+      <symbol id="s-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="s-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+      <symbol id="s-external" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="s-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="s-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+      <symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="s-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="s-reset" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M4.7 9A8.2 8.2 0 1 1 5 15"/></symbol>
+      <symbol id="s-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+      <symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="s-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+      <symbol id="s-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+      <symbol id="s-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+      <symbol id="s-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+      <symbol id="s-link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/></symbol>
+      <symbol id="s-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+      <symbol id="s-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="settings-header">
+    <div class="settings-header-inner">
+      <a class="settings-brand" href="index.html" title="Открыть сайт">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M5 7l5 5-5 5M12.5 17H19"/></svg>
+        </span>
+        <span class="settings-brand-copy">
+          <h1>Настройки сайта</h1>
+          <span>Контакты, тексты и публикация</span>
+        </span>
+      </a>
+
+      <div class="settings-header-actions">
+        <span class="draft-status" id="draft-status" role="status" aria-live="polite">
+          <span class="draft-dot" aria-hidden="true"></span>
+          <span id="draft-status-text">Проверяем черновик…</span>
+        </span>
+        <button type="button" class="btn btn--ghost preview-toggle" id="preview-toggle" aria-controls="preview-pane" aria-expanded="false" aria-label="Предпросмотр" title="Предпросмотр">
+          <svg class="s-icon" aria-hidden="true"><use href="#s-eye"></use></svg>
+          <span>Предпросмотр</span>
+        </button>
+        <button type="button" class="btn btn--primary" data-goto-tab="export" aria-label="Скачать файлы" title="Скачать файлы">
+          <svg class="s-icon" aria-hidden="true"><use href="#s-download"></use></svg>
+          <span>Скачать файлы</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript-note">
+      Для работы меню настроек нужен включённый JavaScript. Пока вы можете редактировать файлы
+      <code>js/config.js</code> и <code>js/translations.js</code> вручную — как описано в README.
+    </div>
+  </noscript>
+
+  <div class="settings-grid">
+    <!-- Навигация -->
+    <aside class="settings-rail" aria-label="Навигация по настройкам">
+      <nav class="rail-card" aria-label="Разделы настроек">
+        <p class="rail-label">Что редактируем</p>
+        <div class="rail-tabs">
+          <button type="button" class="rail-tab is-active" data-tab="contacts" aria-current="true">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-person"></use></svg>
+            <span class="rail-tab-text">Контакты и имя</span>
+            <span class="rail-count" data-tab-count="contacts" hidden></span>
+          </button>
+          <button type="button" class="rail-tab" data-tab="texts">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-text"></use></svg>
+            <span class="rail-tab-text">Тексты сайта</span>
+            <span class="rail-count" data-tab-count="texts" hidden></span>
+          </button>
+          <button type="button" class="rail-tab" data-tab="export">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-upload"></use></svg>
+            <span class="rail-tab-text">Сохранение и публикация</span>
+          </button>
+        </div>
+      </nav>
+
+      <nav class="rail-card rail-sections" id="rail-sections" aria-label="Разделы текстов" hidden>
+        <p class="rail-label">Язык текстов</p>
+        <div class="lang-seg" role="group" aria-label="Язык редактирования">
+          <button type="button" class="seg-btn is-active" data-edit-lang="kz" aria-pressed="true" lang="kk">
+            <span>KZ</span><span class="seg-count" data-lang-count="kz" hidden></span>
+          </button>
+          <button type="button" class="seg-btn" data-edit-lang="ru" aria-pressed="false" lang="ru">
+            <span>RU</span><span class="seg-count" data-lang-count="ru" hidden></span>
+          </button>
+          <button type="button" class="seg-btn" data-edit-lang="en" aria-pressed="false" lang="en">
+            <span>EN</span><span class="seg-count" data-lang-count="en" hidden></span>
+          </button>
+        </div>
+        <p class="rail-label">Раздел страницы</p>
+        <div class="section-list" id="section-list"></div>
+      </nav>
+    </aside>
+
+    <!-- Содержимое -->
+    <main class="settings-main" id="settings-content" tabindex="-1">
+      <!-- Контакты и имя -->
+      <section class="panel" id="panel-contacts" aria-labelledby="contacts-heading">
+        <header class="panel-head">
+          <p class="eyebrow">Шаг 1 из 3</p>
+          <h2 id="contacts-heading">Контакты и имя</h2>
+          <p class="panel-lead">Внесите имя и способы связи. Они сразу появятся в кнопках на сайте, в блоке контактов и в подвале.</p>
+        </header>
+
+        <div class="setting-card">
+          <div class="setting-card-head">
+            <div>
+              <h3>Имя специалиста</h3>
+              <p>Показывается в шапке, подвале и заголовке вкладки. При изменении имени оно автоматически заменяется в остальных текстах этого же языка.</p>
+            </div>
+          </div>
+          <div class="name-grid">
+            <div class="form-row">
+              <label for="name-kz">Қазақша (KZ)</label>
+              <input id="name-kz" type="text" data-name-lang="kz" autocomplete="off" spellcheck="false" placeholder="Диас">
+              <p class="field-error" id="name-kz-error" hidden>Имя не должно быть пустым.</p>
+            </div>
+            <div class="form-row">
+              <label for="name-ru">Русский (RU)</label>
+              <input id="name-ru" type="text" data-name-lang="ru" autocomplete="off" spellcheck="false" placeholder="Диас">
+              <p class="field-error" id="name-ru-error" hidden>Имя не должно быть пустым.</p>
+            </div>
+            <div class="form-row">
+              <label for="name-en">English (EN)</label>
+              <input id="name-en" type="text" data-name-lang="en" autocomplete="off" spellcheck="false" placeholder="Dias">
+              <p class="field-error" id="name-en-error" hidden>Имя не должно быть пустым.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card contact-edit">
+          <div class="setting-card-head">
+            <span class="contact-badge contact-badge--wa" aria-hidden="true"><svg class="s-icon"><use href="#s-whatsapp"></use></svg></span>
+            <div>
+              <h3>WhatsApp</h3>
+              <p>Номер показывается на кнопке, ссылка открывает чат. Ссылка подставляется из номера автоматически.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="contact-whatsapp-label">Номер или подпись на сайте</label>
+              <input id="contact-whatsapp-label" type="text" inputmode="tel" autocomplete="off" placeholder="+7 700 123 45 67" data-contact-field="whatsapp.label" aria-describedby="contact-whatsapp-label-error">
+              <p class="field-error" id="contact-whatsapp-label-error" hidden></p>
+            </div>
+            <div class="form-row">
+              <div class="label-row">
+                <label for="contact-whatsapp-url">Ссылка для кнопки</label>
+                <button type="button" class="link-btn" data-contact-auto="whatsapp" hidden>Сформировать из номера</button>
+              </div>
+              <input id="contact-whatsapp-url" type="url" inputmode="url" autocomplete="off" placeholder="https://wa.me/77001234567" data-contact-field="whatsapp.url" aria-describedby="contact-whatsapp-url-hint contact-whatsapp-url-error">
+              <p class="field-hint" id="contact-whatsapp-url-hint">Формат: https://wa.me/77001234567 — только цифры номера, без «+» и пробелов.</p>
+              <p class="field-error" id="contact-whatsapp-url-error" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card contact-edit">
+          <div class="setting-card-head">
+            <span class="contact-badge contact-badge--tg" aria-hidden="true"><svg class="s-icon"><use href="#s-telegram"></use></svg></span>
+            <div>
+              <h3>Telegram</h3>
+              <p>Имя пользователя показывается на кнопке, ссылка открывает чат в Telegram.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="contact-telegram-label">Имя пользователя или подпись на сайте</label>
+              <input id="contact-telegram-label" type="text" autocomplete="off" placeholder="@username" data-contact-field="telegram.label" aria-describedby="contact-telegram-label-error">
+              <p class="field-error" id="contact-telegram-label-error" hidden></p>
+            </div>
+            <div class="form-row">
+              <div class="label-row">
+                <label for="contact-telegram-url">Ссылка для кнопки</label>
+                <button type="button" class="link-btn" data-contact-auto="telegram" hidden>Сформировать из @username</button>
+              </div>
+              <input id="contact-telegram-url" type="url" inputmode="url" autocomplete="off" placeholder="https://t.me/username" data-contact-field="telegram.url" aria-describedby="contact-telegram-url-hint contact-telegram-url-error">
+              <p class="field-hint" id="contact-telegram-url-hint">Формат: https://t.me/username — имя пользователя без «@».</p>
+              <p class="field-error" id="contact-telegram-url-error" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card contact-edit">
+          <div class="setting-card-head">
+            <span class="contact-badge contact-badge--mail" aria-hidden="true"><svg class="s-icon"><use href="#s-mail"></use></svg></span>
+            <div>
+              <h3>Email</h3>
+              <p>Адрес показывается на кнопке, ссылка открывает почтовую программу.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="contact-email-label">Адрес или подпись на сайте</label>
+              <input id="contact-email-label" type="text" inputmode="email" autocomplete="off" placeholder="you@example.com" data-contact-field="email.label" aria-describedby="contact-email-label-error">
+              <p class="field-error" id="contact-email-label-error" hidden></p>
+            </div>
+            <div class="form-row">
+              <div class="label-row">
+                <label for="contact-email-url">Ссылка для кнопки</label>
+                <button type="button" class="link-btn" data-contact-auto="email" hidden>Сформировать из адреса</button>
+              </div>
+              <input id="contact-email-url" type="text" inputmode="email" autocomplete="off" placeholder="mailto:you@example.com" data-contact-field="email.url" aria-describedby="contact-email-url-hint contact-email-url-error">
+              <p class="field-hint" id="contact-email-url-hint">Формат: mailto:you@example.com.</p>
+              <p class="field-error" id="contact-email-url-error" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card contact-edit">
+          <div class="setting-card-head">
+            <span class="contact-badge contact-badge--link" aria-hidden="true"><svg class="s-icon"><use href="#s-link"></use></svg></span>
+            <div>
+              <h3>Адрес сайта после публикации</h3>
+              <p>Необязательно. Нужен, чтобы соцсети и поисковики получали полные ссылки на превью (Open Graph) и canonical.</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="contact-site-url">Адрес сайта</label>
+            <input id="contact-site-url" type="url" inputmode="url" autocomplete="off" placeholder="https://username.github.io/it-card/" data-contact-field="siteUrl" aria-describedby="contact-site-url-hint contact-site-url-error">
+            <p class="field-hint" id="contact-site-url-hint">Например: https://username.github.io/it-card/ — можно оставить пустым до публикации.</p>
+            <p class="field-error" id="contact-site-url-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Тексты сайта -->
+      <section class="panel" id="panel-texts" aria-labelledby="texts-heading" hidden>
+        <header class="panel-head">
+          <p class="eyebrow">Шаг 2 из 3</p>
+          <h2 id="texts-heading">Тексты сайта</h2>
+          <p class="panel-lead">Выберите язык и раздел страницы. Изменения сразу видны в предпросмотре. Поля, которые отличаются от исходных, можно вернуть кнопкой «Вернуть исходный».</p>
+        </header>
+
+        <div class="texts-toolbar">
+          <div class="search-box">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-search"></use></svg>
+            <label class="sr-only" for="text-search">Поиск по всем текстам</label>
+            <input type="search" id="text-search" placeholder="Поиск по всем текстам…" autocomplete="off">
+          </div>
+          <label class="check-only" for="only-changed">
+            <input type="checkbox" id="only-changed">
+            <span>Только изменённые</span>
+          </label>
+        </div>
+
+        <div id="texts-view" class="texts-view"></div>
+      </section>
+
+      <!-- Сохранение и публикация -->
+      <section class="panel" id="panel-export" aria-labelledby="export-heading" hidden>
+        <header class="panel-head">
+          <p class="eyebrow">Шаг 3 из 3</p>
+          <h2 id="export-heading">Сохранить и опубликовать</h2>
+          <p class="panel-lead">Меню настроек работает прямо в браузере и само не меняет файлы на сайте. Скачайте готовые файлы и замените ими файлы в папке <code>js</code>.</p>
+        </header>
+
+        <div class="setting-card export-summary">
+          <div class="stat">
+            <span class="stat-value" id="stat-changed">0</span>
+            <span class="stat-label">изменённых полей</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-langs">0 / 0 / 0</span>
+            <span class="stat-label">KZ / RU / EN</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-errors">0</span>
+            <span class="stat-label">ошибок заполнения</span>
+          </div>
+        </div>
+
+        <div class="setting-card export-actions-card">
+          <h3>Скачать обновлённые файлы</h3>
+          <p>В архиве — <code>config.js</code>, <code>translations.js</code> и короткая памятка. Архив удобнее: оба файла заменяются за один раз.</p>
+          <div class="export-buttons">
+            <button type="button" class="btn btn--primary btn--lg" id="download-zip">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-download"></use></svg>
+              <span>Скачать архив (.zip)</span>
+            </button>
+            <button type="button" class="btn btn--soft" id="download-config">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-download"></use></svg>
+              <span>Только config.js</span>
+            </button>
+            <button type="button" class="btn btn--soft" id="download-translations">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-download"></use></svg>
+              <span>Только translations.js</span>
+            </button>
+          </div>
+          <p class="field-error export-error" id="export-error" role="alert" hidden></p>
+        </div>
+
+        <div class="setting-card">
+          <h3>Как применить изменения</h3>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Скачайте архив и распакуйте его</strong>
+                <p>Внутри лежат два файла: <code>config.js</code> и <code>translations.js</code>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Замените файлы в папке <code>js</code></strong>
+                <p>Локально: скопируйте оба файла в папку <code>js</code> с заменой. На GitHub: откройте папку <code>js</code> → <code>Add file</code> → <code>Upload files</code> → перетащите файлы → <code>Commit changes</code>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Дождитесь обновления сайта</strong>
+                <p>После коммита GitHub Pages обновляется автоматически, обычно за 1–2 минуты.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">4</span>
+              <div>
+                <strong>Обновите страницу сайта</strong>
+                <p>Нажмите <code>Ctrl + F5</code> (на Mac — <code>Cmd + Shift + R</code>), чтобы браузер показал новую версию.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="note-box">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-info"></use></svg>
+            <p>Правки автоматически сохраняются как черновик только в этом браузере. На сайте они появятся после замены файлов в папке <code>js</code>. Резервные значения в <code>index.html</code> для посетителей с отключённым JavaScript меню настроек не меняет.</p>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <h3>Черновик и сброс</h3>
+          <p class="draft-info">Черновик в этом браузере: <strong id="draft-info">изменений нет</strong>.</p>
+          <div class="export-buttons">
+            <button type="button" class="btn btn--danger-ghost" id="reset-all">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-reset"></use></svg>
+              <span>Сбросить все изменения</span>
+            </button>
+          </div>
+          <p class="field-hint">Сброс вернёт контакты и тексты к значениям из текущих файлов <code>js/config.js</code> и <code>js/translations.js</code> и удалит черновик.</p>
+        </div>
+
+        <details class="setting-card code-details" id="code-details">
+          <summary>Показать код файлов</summary>
+          <div class="code-block">
+            <div class="code-head">
+              <span>config.js</span>
+              <button type="button" class="link-btn" id="copy-config">
+                <svg class="s-icon" aria-hidden="true"><use href="#s-copy"></use></svg>
+                <span>Скопировать</span>
+              </button>
+            </div>
+            <pre tabindex="0"><code id="code-config"></code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-head">
+              <span>translations.js</span>
+              <button type="button" class="link-btn" id="copy-translations">
+                <svg class="s-icon" aria-hidden="true"><use href="#s-copy"></use></svg>
+                <span>Скопировать</span>
+              </button>
+            </div>
+            <pre tabindex="0"><code id="code-translations"></code></pre>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- Предпросмотр -->
+    <div class="preview-backdrop" id="preview-backdrop"></div>
+    <aside class="preview-pane" id="preview-pane" aria-label="Предпросмотр сайта">
+      <div class="preview-head">
+        <div class="preview-title">
+          <span class="preview-dot" aria-hidden="true"></span>
+          <strong>Предпросмотр</strong>
+        </div>
+        <div class="preview-controls">
+          <div class="seg seg--sm" role="group" aria-label="Язык предпросмотра">
+            <button type="button" class="seg-btn is-active" data-preview-lang="kz" aria-pressed="true" lang="kk" aria-label="Қазақша">KZ</button>
+            <button type="button" class="seg-btn" data-preview-lang="ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+            <button type="button" class="seg-btn" data-preview-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          </div>
+          <div class="seg seg--sm seg--icons" role="group" aria-label="Размер предпросмотра">
+            <button type="button" class="icon-toggle is-active" data-preview-device="desktop" aria-pressed="true" aria-label="Как на компьютере" title="Как на компьютере">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-monitor"></use></svg>
+            </button>
+            <button type="button" class="icon-toggle" data-preview-device="mobile" aria-pressed="false" aria-label="Как на телефоне" title="Как на телефоне">
+              <svg class="s-icon" aria-hidden="true"><use href="#s-phone"></use></svg>
+            </button>
+          </div>
+          <button type="button" class="icon-btn preview-expand" id="preview-expand" aria-pressed="false" aria-label="Развернуть предпросмотр" title="Развернуть предпросмотр">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-expand"></use></svg>
+          </button>
+          <button type="button" class="icon-btn preview-close" id="preview-close" aria-label="Закрыть предпросмотр">
+            <svg class="s-icon" aria-hidden="true"><use href="#s-close"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap" id="preview-frame-wrap">
+        <iframe id="preview-frame" title="Предпросмотр сайта" data-src="index.html?preview=1"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
