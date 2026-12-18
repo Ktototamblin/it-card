@@ -1,26 +1,20 @@
 /*
- * Контакты специалиста.
- * Замените временные значения-заглушки на свои данные — ссылки на сайте
- * обновятся автоматически. В index.html те же ссылки продублированы
- * на случай, если у посетителя отключён JavaScript.
+ * Контакты и ссылки сайта.
+ * Файл создан в меню настроек settings.html.
+ * Замените этим файлом js/config.js на сайте.
  */
 window.SITE_CONFIG = {
-  // Ссылка вида https://wa.me/77001234567 (без пробелов и знаков «+»)
-  whatsapp: {
-    url: "https://wa.me/77000000000",
-    label: "+7 700 000 00 00"
+  "whatsapp": {
+    "url": "https://wa.me/77078534216",
+    "label": "+7 707 853 4216"
   },
-  // Ссылка вида https://t.me/username
-  telegram: {
-    url: "https://t.me/dias_help",
-    label: "@dias_help"
+  "telegram": {
+    "url": "https://t.me/Di_054",
+    "label": "@Di_054"
   },
-  // Почта: mailto:you@example.com и отображаемый адрес
-  email: {
-    url: "mailto:hello@example.com",
-    label: "hello@example.com"
+  "email": {
+    "url": "mailto:2vbnlbfc@gmail.com",
+    "label": "2vbnlbfc@gmail.com"
   },
-  // Необязательно: адрес опубликованного сайта для Open Graph,
-  // например "https://username.github.io/repo/". Можно оставить пустым.
-  siteUrl: ""
+  "siteUrl": "https://ktototamblin.github.io/it-card/"
 };
