@@ -6,10 +6,14 @@
   "use strict";
 
   var STORAGE_KEY = "dias-help-language";
+  var THEME_KEY = "dias-help-theme";
   var DEFAULT_LANG = "kz";
   var SUPPORTED = ["kz", "ru", "en"];
   var OG_LOCALES = { kz: "kk_KZ", ru: "ru_RU", en: "en_US" };
   var DEFAULT_OG_IMAGE = "assets/og-image.png";
+  var CONTACT_SCHEMES = { "http:": true, "https:": true, "mailto:": true, "tel:": true };
+  var SITE_SCHEMES = { "http:": true, "https:": true };
+  var THEME_COLORS = { dark: "#060913", light: "#f3f6fd" };
 
   /* Страница открыта в iframe предпросмотра из settings.html */
   var previewMode =
@@ -21,8 +25,10 @@
   var absoluteMetaApplied = false;
 
   var currentLang = DEFAULT_LANG;
+  var currentTheme = "dark";
   var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var lightSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
 
   function isSupported(lang) {
     return SUPPORTED.indexOf(lang) !== -1;
@@ -48,26 +54,25 @@
   }
 
   function detectBrowserLanguage() {
-    var raw = "";
+    var list = [];
     try {
       if (navigator.languages && navigator.languages.length) {
-        raw = navigator.languages[0];
+        list = Array.prototype.slice.call(navigator.languages);
       } else if (navigator.language) {
-        raw = navigator.language;
+        list = [navigator.language];
       }
     } catch (error) {
-      raw = "";
+      list = [];
     }
 
-    var primary = String(raw || "").toLowerCase().split(/[-_]/)[0];
-    if (primary === "kk" || primary === "kz") return "kz";
-    if (primary === "ru") return "ru";
-    if (primary === "en") return "en";
+    /* Берём первый поддерживаемый язык из списка предпочтений системы. */
+    for (var i = 0; i < list.length; i += 1) {
+      var primary = String(list[i] || "").toLowerCase().split(/[-_]/)[0];
+      if (primary === "kk" || primary === "kz") return "kz";
+      if (primary === "ru") return "ru";
+      if (primary === "en") return "en";
+    }
     return DEFAULT_LANG;
-  }
-
-  function getInitialLanguage() {
-    return readStoredLanguage() || detectBrowserLanguage();
   }
 
   function lookup(dict, key) {
@@ -153,6 +158,96 @@
     }
 
     if (persist) storeLanguage(lang);
+    syncThemeButtons();
+  }
+
+  /* ---------- Тема: светлая / тёмная ---------- */
+
+  function readStoredTheme() {
+    try {
+      var stored = window.localStorage.getItem(THEME_KEY);
+      return stored === "light" || stored === "dark" ? stored : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      /* Хранилище недоступно — тема просто не запомнится. */
+    }
+  }
+
+  function systemTheme() {
+    return lightSchemeQuery && lightSchemeQuery.matches ? "light" : "dark";
+  }
+
+  function syncThemeButtons() {
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    if (!buttons.length) return;
+    var isLight = currentTheme === "light";
+    var label = translate(isLight ? "theme.toDark" : "theme.toLight", currentLang);
+
+    for (var i = 0; i < buttons.length; i += 1) {
+      var button = buttons[i];
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      var text = button.querySelector("[data-theme-label]");
+      if (text) text.textContent = label;
+    }
+  }
+
+  function applyTheme(theme, options) {
+    var persist = !options || options.persist !== false;
+    currentTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+
+    setMeta('meta[name="color-scheme"]', currentTheme === "light" ? "light dark" : "dark light");
+    setMeta('meta[name="theme-color"]', THEME_COLORS[currentTheme]);
+
+    syncThemeButtons();
+    if (persist) storeTheme(currentTheme);
+  }
+
+  function initTheme() {
+    applyTheme(readStoredTheme() || systemTheme(), { persist: false });
+
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener("click", function () {
+        applyTheme(currentTheme === "light" ? "dark" : "light", { persist: !previewMode });
+      });
+    }
+
+    /* Если пользователь не выбирал тему вручную, следуем за системной. */
+    if (lightSchemeQuery) {
+      var onSchemeChange = function () {
+        if (previewMode) return;
+        if (!readStoredTheme()) applyTheme(systemTheme(), { persist: false });
+      };
+      if (typeof lightSchemeQuery.addEventListener === "function") {
+        lightSchemeQuery.addEventListener("change", onSchemeChange);
+      } else if (typeof lightSchemeQuery.addListener === "function") {
+        lightSchemeQuery.addListener(onSchemeChange);
+      }
+    }
+  }
+
+  function initStorageSync() {
+    window.addEventListener("storage", function (event) {
+      if (previewMode) return;
+
+      if (event.key === STORAGE_KEY) {
+        if (isSupported(event.newValue) && event.newValue !== currentLang) {
+          applyLanguage(event.newValue, { persist: false });
+        }
+      } else if (event.key === THEME_KEY) {
+        var next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
+        applyTheme(next || systemTheme(), { persist: false });
+      }
+    });
   }
 
   function initLanguageSwitchers() {
@@ -169,6 +264,19 @@
 
   /* ---------- Контакты из js/config.js ---------- */
 
+  function safeUrl(value, allowedSchemes) {
+    if (typeof value !== "string") return null;
+    var trimmed = value.trim();
+    if (!trimmed) return null;
+    try {
+      var parsed = new URL(trimmed, window.location.href);
+      if (!allowedSchemes[parsed.protocol]) return null;
+      return trimmed;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function applyConfig() {
     var contactTypes = ["whatsapp", "telegram", "email"];
 
@@ -177,9 +285,10 @@
       if (!item) return;
 
       var links = document.querySelectorAll('[data-contact-link="' + type + '"]');
-      if (typeof item.url === "string" && item.url) {
+      var safeHref = safeUrl(item.url, CONTACT_SCHEMES);
+      if (safeHref) {
         for (var i = 0; i < links.length; i += 1) {
-          links[i].setAttribute("href", item.url);
+          links[i].setAttribute("href", safeHref);
         }
       }
 
@@ -194,7 +303,9 @@
     /* Абсолютные ссылки для Open Graph, если указан адрес сайта */
     if (typeof config.siteUrl === "string" && config.siteUrl.trim()) {
       try {
-        var pageUrl = new URL(config.siteUrl.trim().replace(/\/?$/, "/")).href;
+        var siteUrl = safeUrl(config.siteUrl, SITE_SCHEMES);
+        if (!siteUrl) throw new Error("unsupported-site-url");
+        var pageUrl = new URL(siteUrl.replace(/\/?$/, "/")).href;
         var imageUrl = new URL(DEFAULT_OG_IMAGE, pageUrl).href;
 
         setMeta('meta[property="og:image"]', imageUrl);
@@ -478,14 +589,23 @@
     document.documentElement.classList.add("is-preview");
 
     window.addEventListener("message", function (event) {
+      /* Предпросмотр слушает только сообщения от родительской страницы того же origin. */
+      if (event.source !== window.parent) return;
+      if (window.location.protocol !== "file:" && event.origin !== window.location.origin) return;
+
       var data = event.data;
       if (!data || data.type !== "dias-settings-preview") return;
-      if (!data.config || !data.translations || !data.translations.kz) return;
+      if (!data.config || typeof data.config !== "object") return;
+      if (!data.translations || typeof data.translations !== "object") return;
+      if (!data.translations[DEFAULT_LANG] || typeof data.translations[DEFAULT_LANG] !== "object") return;
 
       config = data.config;
       translations = data.translations;
       applyConfig();
       applyLanguage(isSupported(data.lang) ? data.lang : currentLang, { persist: false });
+      if (data.theme === "light" || data.theme === "dark") {
+        applyTheme(data.theme, { persist: false });
+      }
 
       if (data.scrollTo) scrollPreviewTo(data.scrollTo);
     });
@@ -497,6 +617,8 @@
     if (previewMode) initPreviewBridge();
 
     applyConfig();
+    initTheme();
+    initStorageSync();
     initYear();
     initLanguageSwitchers();
     initMobileMenu();
@@ -505,8 +627,8 @@
     initHeroTilt();
     initCardSpotlight();
 
-    /* Сохраняем и автоматически определённый язык, чтобы он оставался прежним. */
-    applyLanguage(getInitialLanguage(), { persist: !previewMode });
+    /* Сохранённый выбор пользователя важнее системного; автоопределение не записываем. */
+    applyLanguage(readStoredLanguage() || detectBrowserLanguage(), { persist: false });
   }
 
   init();

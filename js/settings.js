@@ -9,6 +9,8 @@
 
   var DRAFT_KEY = "dias-help-settings-draft";
   var DRAFT_VERSION = 1;
+  var THEME_KEY = "dias-help-theme";
+  var THEME_COLORS = { dark: "#060913", light: "#f3f6fd" };
   var LANGS = ["kz", "ru", "en"];
   var LANG_NAMES = { kz: "Қазақша", ru: "Русский", en: "English" };
   var CONTACT_TYPES = ["whatsapp", "telegram", "email"];
@@ -540,6 +542,91 @@
   var built = buildSchema(ALL_KEYS);
   var schema = built.sections;
   var keyMeta = built.keyMeta;
+
+  var currentTheme = "dark";
+  var lightSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+
+  /* ---------- Тема страницы настроек ---------- */
+
+  function readStoredTheme() {
+    try {
+      var stored = window.localStorage.getItem(THEME_KEY);
+      return stored === "light" || stored === "dark" ? stored : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      /* Хранилище недоступно — тема не запомнится. */
+    }
+  }
+
+  function systemTheme() {
+    return lightSchemeQuery && lightSchemeQuery.matches ? "light" : "dark";
+  }
+
+  function syncThemeToggle() {
+    var buttons = document.querySelectorAll("[data-settings-theme-toggle]");
+    var isLight = currentTheme === "light";
+    var label = isLight ? "Включить тёмную тему" : "Включить светлую тему";
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].setAttribute("aria-label", label);
+      buttons[i].setAttribute("title", label);
+    }
+  }
+
+  function applySettingsTheme(theme, persist) {
+    currentTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+
+    var scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.setAttribute("content", currentTheme === "light" ? "light dark" : "dark light");
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", THEME_COLORS[currentTheme]);
+
+    syncThemeToggle();
+    if (persist) storeTheme(currentTheme);
+  }
+
+  function notifyPreviewTheme() {
+    if (previewFrameLoaded) sendPreview(false);
+  }
+
+  function initTheme() {
+    applySettingsTheme(readStoredTheme() || systemTheme(), false);
+
+    var buttons = document.querySelectorAll("[data-settings-theme-toggle]");
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener("click", function () {
+        applySettingsTheme(currentTheme === "light" ? "dark" : "light", true);
+        notifyPreviewTheme();
+      });
+    }
+
+    if (lightSchemeQuery) {
+      var onSchemeChange = function () {
+        if (readStoredTheme()) return;
+        applySettingsTheme(systemTheme(), false);
+        notifyPreviewTheme();
+      };
+      if (typeof lightSchemeQuery.addEventListener === "function") {
+        lightSchemeQuery.addEventListener("change", onSchemeChange);
+      } else if (typeof lightSchemeQuery.addListener === "function") {
+        lightSchemeQuery.addListener(onSchemeChange);
+      }
+    }
+
+    window.addEventListener("storage", function (event) {
+      if (event.key !== THEME_KEY) return;
+      var next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : systemTheme();
+      applySettingsTheme(next, false);
+      notifyPreviewTheme();
+    });
+  }
 
   var state = {
     config: clone(baseConfig),
@@ -1566,14 +1653,17 @@
       type: "dias-settings-preview",
       config: clone(state.config),
       translations: clone(state.translations),
-      lang: state.previewLang
+      lang: state.previewLang,
+      theme: currentTheme
     };
     if (queuedScroll) {
       payload.scrollTo = queuedScroll;
       queuedScroll = "";
     }
+    /* На http(s) отправляем только своему origin; file:// имеет непрозрачный origin. */
+    var targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
     try {
-      win.postMessage(payload, "*");
+      win.postMessage(payload, targetOrigin);
     } catch (error) {
       /* Если браузер запретил сообщение, предпросмотр просто останется прежним. */
     }
@@ -2455,6 +2545,7 @@
   }
 
   function init() {
+    initTheme();
     state.previewLang = pickInitialPreviewLang();
 
     var draft = readDraft();

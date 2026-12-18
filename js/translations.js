@@ -27,6 +27,10 @@ window.TRANSLATIONS = {
       "menu": "Мәзір",
       "primaryLabel": "Негізгі мәзір"
     },
+    "theme": {
+      "toLight": "Ашық тақырыпты қосу",
+      "toDark": "Күңгірт тақырыпты қосу"
+    },
     "hero": {
       "badge": "Жеке IT-көмек",
       "titleTop": "Компьютер дұрыс жұмыс істемей тұр ма?",
@@ -218,6 +222,10 @@ window.TRANSLATIONS = {
       "menu": "Меню",
       "primaryLabel": "Основная навигация"
     },
+    "theme": {
+      "toLight": "Включить светлую тему",
+      "toDark": "Включить тёмную тему"
+    },
     "hero": {
       "badge": "Частная IT-помощь",
       "titleTop": "Компьютер работает неправильно?",
@@ -408,6 +416,10 @@ window.TRANSLATIONS = {
       "contacts": "Contacts",
       "menu": "Menu",
       "primaryLabel": "Main navigation"
+    },
+    "theme": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme"
     },
     "hero": {
       "badge": "Personal IT help",
