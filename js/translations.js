@@ -195,8 +195,7 @@ window.TRANSLATIONS = {
       "contactsTitle": "Байланыс",
       "langTitle": "Тіл",
       "rights": "Барлық құқықтар қорғалған.",
-      "backToTop": "Жоғарыға",
-      "settings": "Баптаулар"
+      "backToTop": "Жоғарыға"
     }
   },
   "ru": {
@@ -390,8 +389,7 @@ window.TRANSLATIONS = {
       "contactsTitle": "Контакты",
       "langTitle": "Язык",
       "rights": "Все права защищены.",
-      "backToTop": "Наверх",
-      "settings": "Настройки"
+      "backToTop": "Наверх"
     }
   },
   "en": {
@@ -585,8 +583,7 @@ window.TRANSLATIONS = {
       "contactsTitle": "Contact",
       "langTitle": "Language",
       "rights": "All rights reserved.",
-      "backToTop": "Back to top",
-      "settings": "Settings"
+      "backToTop": "Back to top"
     }
   }
 };

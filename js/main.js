@@ -529,22 +529,29 @@
         var py = (event.clientY - rect.top) / rect.height - 0.5;
         stage.style.setProperty("--ry", (px * 4.5).toFixed(2) + "deg");
         stage.style.setProperty("--rx", (-py * 3.5).toFixed(2) + "deg");
+        /* Мягкий блик внутри «окна диагностики» следует за курсором */
+        stage.style.setProperty("--hx", ((px + 0.5) * 100).toFixed(1) + "%");
+        stage.style.setProperty("--hy", ((py + 0.5) * 100).toFixed(1) + "%");
       });
     });
 
     visual.addEventListener("pointerleave", function () {
       stage.style.setProperty("--ry", "0deg");
       stage.style.setProperty("--rx", "0deg");
+      stage.style.setProperty("--hx", "50%");
+      stage.style.setProperty("--hy", "0%");
     });
   }
 
-  /* ---------- Подсветка карточек услуг за курсором ---------- */
+  /* ---------- Подсветка карточек за курсором ---------- */
 
   function initCardSpotlight() {
     if (!finePointerQuery || !finePointerQuery.matches) return;
     if (reduceMotionQuery && reduceMotionQuery.matches) return;
 
-    var cards = document.querySelectorAll(".service-card");
+    var cards = document.querySelectorAll(
+      ".service-card, .why-item, .process-step, .contact-card"
+    );
     for (var i = 0; i < cards.length; i += 1) {
       (function (card) {
         card.addEventListener("pointermove", function (event) {

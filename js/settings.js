@@ -470,8 +470,7 @@
             { key: "footer.contactsTitle", label: "Заголовок колонки «Контакты»" },
             { key: "footer.langTitle", label: "Заголовок колонки «Язык»" },
             { key: "footer.rights", label: "Строка об авторских правах" },
-            { key: "footer.backToTop", label: "Кнопка «Наверх»" },
-            { key: "footer.settings", label: "Ссылка «Настройки»", hint: "Ведёт на эту страницу настроек. В предпросмотре скрыта, чтобы не мешать." }
+            { key: "footer.backToTop", label: "Кнопка «Наверх»" }
           ]
         }
       ]
